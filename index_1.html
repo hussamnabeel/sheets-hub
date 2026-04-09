@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sheets Hub — Unigaz</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0d1117; --surface: #141820; --border: #1e2330;
+    --text: #e0e0e0; --muted: #6b7280; --accent: #1B9AAA;
+  }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', 'Segoe UI', sans-serif; min-height: 100vh; }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  input:focus, select:focus { outline: none; border-color: var(--accent) !important; }
+  a { text-decoration: none; }
+
+  /* Header */
+  .header { padding: 28px 32px 0; display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+  .logo-row { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+  .logo-icon { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, #1B9AAA, #2EC4B6); display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .logo-title { font-size: 24px; font-weight: 800; color: #f0f2f5; letter-spacing: -0.5px; }
+  .logo-sub { margin: 4px 0 0 48px; font-size: 13px; color: #5a6577; font-family: 'JetBrains Mono', monospace; font-weight: 500; }
+  .btn-add { display: flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #1B9AAA, #178999); border: none; border-radius: 10px; padding: 11px 22px; color: #fff; cursor: pointer; font-size: 13px; font-weight: 700; font-family: 'DM Sans', sans-serif; box-shadow: 0 4px 16px rgba(27,154,170,0.3); transition: transform 0.15s, box-shadow 0.15s; }
+  .btn-add:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(27,154,170,0.4); }
+
+  /* Filters */
+  .filters { padding: 20px 32px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .filter-bar { display: flex; gap: 4px; background: var(--surface); border-radius: 10px; padding: 4px; border: 1px solid var(--border); flex-wrap: wrap; }
+  .filter-btn { padding: 7px 16px; border-radius: 8px; font-size: 12px; font-weight: 600; border: none; cursor: pointer; background: transparent; color: var(--muted); font-family: 'DM Sans', sans-serif; transition: all 0.15s; white-space: nowrap; }
+  .filter-btn.active { background: var(--accent); color: #fff; }
+  .search-input { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 9px 14px; color: var(--text); font-size: 13px; font-family: 'DM Sans', sans-serif; flex: 1; min-width: 180px; max-width: 300px; }
+  .btn-refresh { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 9px 14px; cursor: pointer; color: var(--muted); font-size: 14px; transition: color 0.15s; }
+  .btn-refresh:hover { color: var(--text); }
+  .status-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+  .status-dot.connected { background: #06D6A0; box-shadow: 0 0 6px #06D6A040; }
+  .status-dot.disconnected { background: #FF6B6B; }
+
+  /* Grid */
+  .grid { padding: 4px 32px 40px; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+  .empty { text-align: center; padding: 80px 20px; grid-column: 1/-1; }
+
+  /* Card */
+  .card { border-radius: 14px; position: relative; overflow: hidden; cursor: default; transition: transform 0.25s cubic-bezier(0.22,1,0.36,1), box-shadow 0.25s ease; aspect-ratio: 1; display: flex; flex-direction: column; box-shadow: 0 2px 12px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.04); }
+  .card:hover { transform: translateY(-4px) scale(1.01); }
+  .card-bar { height: 4px; transition: height 0.2s; }
+  .card:hover .card-bar { height: 6px; }
+  .card-badge { position: absolute; top: 16px; right: 16px; font-size: 10px; font-weight: 700; letter-spacing: 1.2px; padding: 4px 10px; border-radius: 20px; text-transform: uppercase; font-family: 'JetBrains Mono', monospace; }
+  .card-body { flex: 1; padding: 24px 20px 16px; display: flex; flex-direction: column; justify-content: space-between; }
+  .card-name { font-size: 17px; font-weight: 700; line-height: 1.3; padding-right: 60px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .card-desc { margin: 8px 0 0; font-size: 12px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .card-actions { display: flex; gap: 8px; align-items: center; margin-top: 12px; }
+  .btn-open { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; color: #fff; border: none; border-radius: 8px; padding: 10px 0; font-size: 12px; font-weight: 700; font-family: 'DM Sans', sans-serif; letter-spacing: 0.5px; transition: opacity 0.15s; opacity: 0.85; }
+  .card:hover .btn-open { opacity: 1; }
+  .btn-edit, .btn-del { border-radius: 8px; padding: 9px 12px; cursor: pointer; font-size: 12px; transition: background 0.15s; }
+  .btn-edit { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); color: rgba(255,255,255,0.6); }
+  .btn-del { background: rgba(255,50,50,0.08); border: 1px solid rgba(255,50,50,0.12); color: #ff6b6b; }
+
+  /* Modal */
+  .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.65); display: flex; align-items: center; justify-content: center; z-index: 999; backdrop-filter: blur(6px); animation: fadeIn 0.2s; }
+  .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 32px; width: 90%; max-width: 480px; box-shadow: 0 24px 64px rgba(0,0,0,0.5); }
+  .modal h2 { font-size: 20px; font-weight: 800; color: #f0f0f0; margin-bottom: 24px; }
+  .form-group { margin-bottom: 16px; }
+  .form-label { display: block; font-size: 11px; font-weight: 700; color: #8892a4; margin-bottom: 6px; letter-spacing: 1px; text-transform: uppercase; font-family: 'JetBrains Mono', monospace; }
+  .form-input { width: 100%; background: #1a1f2a; border: 1px solid #2a2f3a; border-radius: 10px; padding: 12px 14px; color: var(--text); font-size: 14px; font-family: 'DM Sans', sans-serif; transition: border-color 0.15s; }
+  .cat-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .cat-chip { padding: 7px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; border: 1px solid #2a2f3a; background: #1a1f2a; color: #8892a4; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.15s; }
+  .cat-chip.active { border-color: var(--accent); background: rgba(27,154,170,0.12); color: var(--accent); }
+  .modal-actions { display: flex; gap: 10px; margin-top: 28px; justify-content: flex-end; }
+  .btn-cancel { padding: 10px 24px; border-radius: 10px; border: 1px solid #2a2f3a; background: transparent; color: #8892a4; cursor: pointer; font-size: 13px; font-weight: 600; font-family: 'DM Sans', sans-serif; }
+  .btn-save { padding: 10px 28px; border-radius: 10px; border: none; background: var(--accent); color: #fff; cursor: pointer; font-size: 13px; font-weight: 700; font-family: 'DM Sans', sans-serif; }
+  .btn-save:disabled { background: #2a2f3a; cursor: default; }
+
+  @keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+  @media (max-width: 600px) {
+    .header, .filters, .grid { padding-left: 16px; padding-right: 16px; }
+    .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+  }
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<!-- Firebase SDK (compat version for simplicity — no build tools needed) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+
+<script>
+// ─── Firebase Config ───
+firebase.initializeApp({
+  apiKey: "AIzaSyAl0nFb84WsyVtILj_Igo6NZIjl8X8Mn0A",
+  authDomain: "sheets-hub-7d9b8.firebaseapp.com",
+  databaseURL: "https://sheets-hub-7d9b8-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "sheets-hub-7d9b8",
+  storageBucket: "sheets-hub-7d9b8.firebasestorage.app",
+  messagingSenderId: "1072883151391",
+  appId: "1:1072883151391:web:3f8e13efa3819734975b2a"
+});
+
+const db = firebase.database();
+const sheetsRef = db.ref("sheets");
+
+// ─── Color Themes ───
+const COLORS = [
+  { bg:"#0D1B2A", accent:"#1B9AAA", text:"#E0FBFC" },
+  { bg:"#1A1A2E", accent:"#E94560", text:"#EAEAEA" },
+  { bg:"#0B1622", accent:"#F4A261", text:"#FAFAFA" },
+  { bg:"#162029", accent:"#2EC4B6", text:"#E8F1F2" },
+  { bg:"#1C1427", accent:"#C77DFF", text:"#F0E6FF" },
+  { bg:"#1A1A1A", accent:"#06D6A0", text:"#E8FAF0" },
+  { bg:"#1B1F3B", accent:"#FF6B6B", text:"#FFE0E0" },
+  { bg:"#0F2027", accent:"#54C6EB", text:"#D9F2FB" },
+];
+
+const CATEGORIES = ["Payroll","Cash","Bookings","BOQ","Subcontractors","Operations","HR","Other"];
+
+// ─── State ───
+let sheets = {};
+let filter = "All";
+let search = "";
+let modalOpen = false;
+let editingId = null;
+let connected = false;
+
+// ─── Firebase Listeners ───
+sheetsRef.on("value", snap => {
+  sheets = snap.val() || {};
+  render();
+});
+
+db.ref(".info/connected").on("value", snap => {
+  connected = !!snap.val();
+  render();
+});
+
+// ─── Helpers ───
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+
+function getSheetArray() {
+  return Object.entries(sheets).map(([id, data]) => ({ id, ...data }));
+}
+
+function getFiltered() {
+  return getSheetArray().filter(s => {
+    const matchCat = filter === "All" || s.category === filter;
+    const matchSearch = !search || s.name.toLowerCase().includes(search.toLowerCase()) || (s.description||"").toLowerCase().includes(search.toLowerCase());
+    return matchCat && matchSearch;
+  });
+}
+
+function getCategories() {
+  const cats = new Set(getSheetArray().map(s => s.category || "Other"));
+  return ["All", ...cats];
+}
+
+// ─── Actions ───
+function addSheet(data) {
+  const id = uid();
+  sheetsRef.child(id).set({ ...data, addedAt: new Date().toISOString() });
+  closeModal();
+}
+
+function updateSheet(id, data) {
+  sheetsRef.child(id).update(data);
+  closeModal();
+}
+
+function deleteSheet(id) {
+  sheetsRef.child(id).remove();
+}
+
+function openModal(id) {
+  editingId = id || null;
+  modalOpen = true;
+  render();
+}
+
+function closeModal() {
+  modalOpen = false;
+  editingId = null;
+  render();
+}
+
+// ─── Render ───
+function render() {
+  const all = getSheetArray();
+  const filtered = getFiltered();
+  const cats = getCategories();
+
+  const app = document.getElementById("app");
+  app.innerHTML = `
+    <!-- Header -->
+    <div class="header">
+      <div>
+        <div class="logo-row">
+          <div class="logo-icon">📊</div>
+          <div class="logo-title">Sheets Hub</div>
+        </div>
+        <div class="logo-sub">
+          <span class="status-dot ${connected ? 'connected' : 'disconnected'}"></span>
+          ${all.length} sheet${all.length !== 1 ? 's' : ''} · ${connected ? 'live sync' : 'offline'}
+        </div>
+      </div>
+      <button class="btn-add" onclick="openModal()">
+        <span style="font-size:18px;line-height:1">+</span> Add Sheet
+      </button>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters">
+      <div class="filter-bar">
+        ${cats.map(c => `<button class="filter-btn ${filter===c?'active':''}" onclick="filter='${c}';render()">${c}</button>`).join('')}
+      </div>
+      <input class="search-input" placeholder="Search sheets…" value="${search}" oninput="search=this.value;render()">
+    </div>
+
+    <!-- Grid -->
+    <div class="grid">
+      ${filtered.length === 0 ? `
+        <div class="empty">
+          <div style="font-size:48px;margin-bottom:16px;opacity:0.5">📋</div>
+          <p style="font-size:16px;font-weight:600;color:#5a6577;margin-bottom:8px">
+            ${all.length === 0 ? 'No sheets yet' : 'No sheets match your filter'}
+          </p>
+          <p style="font-size:13px;color:#3a4255">
+            ${all.length === 0 ? 'Click "Add Sheet" to get started' : 'Try a different category or search'}
+          </p>
+        </div>
+      ` : filtered.map((s, i) => renderCard(s, i)).join('')}
+    </div>
+
+    ${modalOpen ? renderModal() : ''}
+  `;
+}
+
+function renderCard(s, i) {
+  const c = COLORS[i % COLORS.length];
+  return `
+    <div class="card" style="background:${c.bg}" onmouseenter="this.style.boxShadow='0 12px 40px ${c.accent}30, 0 0 0 1px ${c.accent}50'" onmouseleave="this.style.boxShadow=''">
+      <div class="card-bar" style="background:${c.accent}"></div>
+      <div class="card-badge" style="background:${c.accent}20;color:${c.accent}">${s.category||'Sheet'}</div>
+      <div class="card-body">
+        <div>
+          <div class="card-name" style="color:${c.text}">${esc(s.name)}</div>
+          ${s.description ? `<div class="card-desc" style="color:${c.text}80">${esc(s.description)}</div>` : ''}
+        </div>
+        <div class="card-actions">
+          <a href="${esc(s.url)}" target="_blank" rel="noopener" class="btn-open" style="background:${c.accent}">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            OPEN
+          </a>
+          <button class="btn-edit" onclick="openModal('${s.id}')">✎</button>
+          <button class="btn-del" onclick="if(confirm('Delete this sheet?'))deleteSheet('${s.id}')">✕</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderModal() {
+  const s = editingId ? sheets[editingId] : null;
+  const name = s ? s.name : '';
+  const url = s ? s.url : '';
+  const desc = s ? (s.description||'') : '';
+  const cat = s ? (s.category||'Other') : 'Other';
+
+  return `
+    <div class="overlay" onclick="closeModal()">
+      <div class="modal" onclick="event.stopPropagation()">
+        <h2>${s ? 'Edit Sheet' : 'Add Sheet'}</h2>
+        <div class="form-group">
+          <label class="form-label">Sheet Name</label>
+          <input class="form-input" id="f-name" value="${esc(name)}" placeholder="e.g. Feb 2026 Payroll">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Google Sheet URL</label>
+          <input class="form-input" id="f-url" value="${esc(url)}" placeholder="https://docs.google.com/spreadsheets/d/...">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Description (optional)</label>
+          <input class="form-input" id="f-desc" value="${esc(desc)}" placeholder="Quick note about this sheet">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Category</label>
+          <div class="cat-chips">
+            ${CATEGORIES.map(c => `<span class="cat-chip ${cat===c?'active':''}" onclick="this.parentElement.querySelectorAll('.cat-chip').forEach(x=>x.classList.remove('active'));this.classList.add('active');this.dataset.v='${c}'" data-v="${c}">${c}</span>`).join('')}
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+          <button class="btn-save" onclick="handleSave()">
+            ${s ? 'Save Changes' : 'Add Sheet'}
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function handleSave() {
+  const name = document.getElementById('f-name').value.trim();
+  const url = document.getElementById('f-url').value.trim();
+  const desc = document.getElementById('f-desc').value.trim();
+  const activeChip = document.querySelector('.cat-chip.active');
+  const cat = activeChip ? activeChip.dataset.v : 'Other';
+  if (!name || !url) return;
+  if (editingId) {
+    updateSheet(editingId, { name, url, description: desc, category: cat });
+  } else {
+    addSheet({ name, url, description: desc, category: cat });
+  }
+}
+
+function esc(s) {
+  const d = document.createElement('div');
+  d.textContent = s || '';
+  return d.innerHTML;
+}
+
+// Initial render
+render();
+</script>
+</body>
+</html>
