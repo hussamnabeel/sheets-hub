@@ -19,12 +19,36 @@
   input:focus, select:focus { outline: none; border-color: var(--accent) !important; }
   a { text-decoration: none; }
 
+  /* Login Screen */
+  .login-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding: 24px; }
+  .login-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 48px 40px; text-align: center; max-width: 400px; width: 100%; box-shadow: 0 24px 64px rgba(0,0,0,0.4); }
+  .login-logo { width: 56px; height: 56px; border-radius: 16px; background: linear-gradient(135deg, #1B9AAA, #2EC4B6); display: inline-flex; align-items: center; justify-content: center; font-size: 28px; margin-bottom: 20px; }
+  .login-title { font-size: 26px; font-weight: 800; color: #f0f2f5; margin-bottom: 8px; }
+  .login-sub { font-size: 14px; color: var(--muted); margin-bottom: 32px; line-height: 1.5; }
+  .btn-google { display: inline-flex; align-items: center; gap: 12px; background: #fff; border: none; border-radius: 12px; padding: 14px 32px; color: #333; cursor: pointer; font-size: 15px; font-weight: 700; font-family: 'DM Sans', sans-serif; box-shadow: 0 4px 16px rgba(0,0,0,0.2); transition: transform 0.15s, box-shadow 0.15s; }
+  .btn-google:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(0,0,0,0.3); }
+  .btn-google svg { flex-shrink: 0; }
+
+  .access-denied { color: #FF6B6B; margin-top: 20px; font-size: 14px; font-weight: 600; padding: 12px 20px; background: rgba(255,107,107,0.08); border: 1px solid rgba(255,107,107,0.15); border-radius: 10px; }
+
+  .loading-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; gap: 16px; }
+  .spinner { width: 36px; height: 36px; border: 3px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
   /* Header */
   .header { padding: 28px 32px 0; display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
   .logo-row { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
   .logo-icon { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, #1B9AAA, #2EC4B6); display: flex; align-items: center; justify-content: center; font-size: 18px; }
   .logo-title { font-size: 24px; font-weight: 800; color: #f0f2f5; letter-spacing: -0.5px; }
   .logo-sub { margin: 4px 0 0 48px; font-size: 13px; color: #5a6577; font-family: 'JetBrains Mono', monospace; font-weight: 500; }
+  .header-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .user-badge { display: flex; align-items: center; gap: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 8px 14px; }
+  .user-avatar { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--accent); }
+  .user-info { display: flex; flex-direction: column; }
+  .user-name { font-size: 12px; font-weight: 700; color: var(--text); }
+  .user-role { font-size: 10px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; font-family: 'JetBrains Mono', monospace; }
+  .btn-signout { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 9px 16px; cursor: pointer; font-size: 12px; font-weight: 600; color: var(--muted); font-family: 'DM Sans', sans-serif; transition: color 0.15s, border-color 0.15s; }
+  .btn-signout:hover { color: #FF6B6B; border-color: rgba(255,50,50,0.2); }
   .btn-add { display: flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #1B9AAA, #178999); border: none; border-radius: 10px; padding: 11px 22px; color: #fff; cursor: pointer; font-size: 13px; font-weight: 700; font-family: 'DM Sans', sans-serif; box-shadow: 0 4px 16px rgba(27,154,170,0.3); transition: transform 0.15s, box-shadow 0.15s; }
   .btn-add:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(27,154,170,0.4); }
 
@@ -34,11 +58,6 @@
   .filter-btn { padding: 7px 16px; border-radius: 8px; font-size: 12px; font-weight: 600; border: none; cursor: pointer; background: transparent; color: var(--muted); font-family: 'DM Sans', sans-serif; transition: all 0.15s; white-space: nowrap; }
   .filter-btn.active { background: var(--accent); color: #fff; }
   .search-input { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 9px 14px; color: var(--text); font-size: 13px; font-family: 'DM Sans', sans-serif; flex: 1; min-width: 180px; max-width: 300px; }
-  .btn-refresh { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 9px 14px; cursor: pointer; color: var(--muted); font-size: 14px; transition: color 0.15s; }
-  .btn-refresh:hover { color: var(--text); }
-  .status-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; }
-  .status-dot.connected { background: #06D6A0; box-shadow: 0 0 6px #06D6A040; }
-  .status-dot.disconnected { background: #FF6B6B; }
 
   /* Grid */
   .grid { padding: 4px 32px 40px; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
@@ -79,6 +98,7 @@
   @media (max-width: 600px) {
     .header, .filters, .grid { padding-left: 16px; padding-right: 16px; }
     .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+    .login-card { padding: 32px 24px; }
   }
 </style>
 </head>
@@ -86,8 +106,9 @@
 
 <div id="app"></div>
 
-<!-- Firebase SDK (compat version for simplicity — no build tools needed) -->
+<!-- Firebase SDK -->
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
 
 <script>
@@ -103,7 +124,9 @@ firebase.initializeApp({
 });
 
 const db = firebase.database();
+const auth = firebase.auth();
 const sheetsRef = db.ref("sheets");
+const usersRef = db.ref("users");
 
 // ─── Color Themes ───
 const COLORS = [
@@ -127,16 +150,87 @@ let modalOpen = false;
 let editingId = null;
 let connected = false;
 
-// ─── Firebase Listeners ───
-sheetsRef.on("value", snap => {
-  sheets = snap.val() || {};
-  render();
+// Auth state
+let currentUser = null;
+let currentRole = null;
+let authLoading = true;
+let accessDenied = false;
+
+// ─── Auth Helpers ───
+function encodeEmail(email) {
+  return email.toLowerCase().replace(/\./g, ',');
+}
+
+function canEdit() {
+  return currentRole === 'admin' || currentRole === 'editor';
+}
+
+function canDelete() {
+  return currentRole === 'admin';
+}
+
+// ─── Auth Flow ───
+auth.onAuthStateChanged(user => {
+  if (user) {
+    // Check if user's email is in the allowlist
+    const key = encodeEmail(user.email);
+    usersRef.child(key).once('value', snap => {
+      if (snap.exists()) {
+        currentUser = user;
+        currentRole = snap.val().role;
+        accessDenied = false;
+        authLoading = false;
+        startListeners();
+        render();
+      } else {
+        // Not in allowlist — kick them out
+        currentUser = null;
+        currentRole = null;
+        accessDenied = true;
+        authLoading = false;
+        auth.signOut();
+        render();
+      }
+    });
+  } else {
+    currentUser = null;
+    currentRole = null;
+    authLoading = false;
+    render();
+  }
 });
 
-db.ref(".info/connected").on("value", snap => {
-  connected = !!snap.val();
-  render();
-});
+function signIn() {
+  accessDenied = false;
+  const provider = new firebase.auth.GoogleAuthProvider();
+  // Hint the domain to make it easier for unigaz users
+  provider.setCustomParameters({ hd: 'unigaz.net' });
+  auth.signInWithPopup(provider).catch(err => {
+    console.error("Sign-in error:", err);
+  });
+}
+
+function signOut() {
+  sheetsRef.off();
+  db.ref(".info/connected").off();
+  sheets = {};
+  filter = "All";
+  search = "";
+  auth.signOut();
+}
+
+// ─── Firebase Listeners (only after auth) ───
+function startListeners() {
+  sheetsRef.on("value", snap => {
+    sheets = snap.val() || {};
+    render();
+  });
+
+  db.ref(".info/connected").on("value", snap => {
+    connected = !!snap.val();
+    render();
+  });
+}
 
 // ─── Helpers ───
 function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
@@ -160,21 +254,25 @@ function getCategories() {
 
 // ─── Actions ───
 function addSheet(data) {
+  if (!canEdit()) return;
   const id = uid();
-  sheetsRef.child(id).set({ ...data, addedAt: new Date().toISOString() });
+  sheetsRef.child(id).set({ ...data, addedAt: new Date().toISOString(), addedBy: currentUser.email });
   closeModal();
 }
 
 function updateSheet(id, data) {
+  if (!canEdit()) return;
   sheetsRef.child(id).update(data);
   closeModal();
 }
 
 function deleteSheet(id) {
+  if (!canDelete()) return;
   sheetsRef.child(id).remove();
 }
 
 function openModal(id) {
+  if (!canEdit()) return;
   editingId = id || null;
   modalOpen = true;
   render();
@@ -188,11 +286,43 @@ function closeModal() {
 
 // ─── Render ───
 function render() {
+  const app = document.getElementById("app");
+
+  // Loading state
+  if (authLoading) {
+    app.innerHTML = `
+      <div class="loading-screen">
+        <div class="spinner"></div>
+        <p style="color:var(--muted);font-size:14px">Loading…</p>
+      </div>
+    `;
+    return;
+  }
+
+  // Not signed in
+  if (!currentUser) {
+    app.innerHTML = `
+      <div class="login-screen">
+        <div class="login-card">
+          <div class="login-logo">📊</div>
+          <div class="login-title">Sheets Hub</div>
+          <div class="login-sub">Unigaz internal sheets dashboard.<br>Sign in with your company Google account.</div>
+          <button class="btn-google" onclick="signIn()">
+            <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#4285F4" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#34A853" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#EA4335" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+            Sign in with Google
+          </button>
+          ${accessDenied ? '<div class="access-denied">⛔ Access denied — your account is not authorized.<br>Contact the admin to request access.</div>' : ''}
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  // Main dashboard (authenticated)
   const all = getSheetArray();
   const filtered = getFiltered();
   const cats = getCategories();
 
-  const app = document.getElementById("app");
   app.innerHTML = `
     <!-- Header -->
     <div class="header">
@@ -206,9 +336,21 @@ function render() {
           ${all.length} sheet${all.length !== 1 ? 's' : ''} · ${connected ? 'live sync' : 'offline'}
         </div>
       </div>
-      <button class="btn-add" onclick="openModal()">
-        <span style="font-size:18px;line-height:1">+</span> Add Sheet
-      </button>
+      <div class="header-right">
+        <div class="user-badge">
+          <img class="user-avatar" src="${currentUser.photoURL || 'data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect fill=%22%231B9AAA%22 width=%22100%22 height=%22100%22/><text x=%2250%22 y=%2255%22 text-anchor=%22middle%22 dy=%22.35em%22 fill=%22white%22 font-size=%2250%22 font-family=%22sans-serif%22>${(currentUser.displayName || currentUser.email)[0].toUpperCase()}</text></svg>'}" alt="" referrerpolicy="no-referrer">
+          <div class="user-info">
+            <span class="user-name">${esc(currentUser.displayName || currentUser.email.split('@')[0])}</span>
+            <span class="user-role">${currentRole}</span>
+          </div>
+        </div>
+        <button class="btn-signout" onclick="signOut()">Sign Out</button>
+        ${canEdit() ? `
+          <button class="btn-add" onclick="openModal()">
+            <span style="font-size:18px;line-height:1">+</span> Add Sheet
+          </button>
+        ` : ''}
+      </div>
     </div>
 
     <!-- Filters -->
@@ -228,7 +370,7 @@ function render() {
             ${all.length === 0 ? 'No sheets yet' : 'No sheets match your filter'}
           </p>
           <p style="font-size:13px;color:#3a4255">
-            ${all.length === 0 ? 'Click "Add Sheet" to get started' : 'Try a different category or search'}
+            ${all.length === 0 ? (canEdit() ? 'Click "Add Sheet" to get started' : 'No sheets have been added yet') : 'Try a different category or search'}
           </p>
         </div>
       ` : filtered.map((s, i) => renderCard(s, i)).join('')}
@@ -254,8 +396,8 @@ function renderCard(s, i) {
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             OPEN
           </a>
-          <button class="btn-edit" onclick="openModal('${s.id}')">✎</button>
-          <button class="btn-del" onclick="if(confirm('Delete this sheet?'))deleteSheet('${s.id}')">✕</button>
+          ${canEdit() ? `<button class="btn-edit" onclick="openModal('${s.id}')">✎</button>` : ''}
+          ${canDelete() ? `<button class="btn-del" onclick="if(confirm('Delete this sheet?'))deleteSheet('${s.id}')">✕</button>` : ''}
         </div>
       </div>
     </div>
@@ -303,6 +445,7 @@ function renderModal() {
 }
 
 function handleSave() {
+  if (!canEdit()) return;
   const name = document.getElementById('f-name').value.trim();
   const url = document.getElementById('f-url').value.trim();
   const desc = document.getElementById('f-desc').value.trim();
@@ -322,7 +465,7 @@ function esc(s) {
   return d.innerHTML;
 }
 
-// Initial render
+// Initial render (shows loading until auth resolves)
 render();
 </script>
 </body>
